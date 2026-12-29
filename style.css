@@ -156,74 +156,104 @@ input:focus-visible {
   outline: 3px solid #efaa30;
   outline-offset: 2px;
 }
-.row {
-  padding: 12px 0;
-  border-top: 1px solid #e1e6e9;
+
+main {
+  padding-top: 24px;
 }
-.big {
-  font-size: clamp(26px, 5vw, 42px);
-  letter-spacing: -0.045em;
-  font-weight: 650;
-  line-height: 1.2;
+h1 {
+  font-size: clamp(38px, 6vw, 64px);
 }
-.art {
-  display: grid;
-  place-items: center;
-  background: var(--soft);
-  height: 125px;
-  border-radius: 14px;
-  color: var(--c);
-  font-size: 64px;
+#intro {
+  margin: 6px 0 22px;
+}
+#stage {
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
 }
 canvas {
   display: block;
-  width: 100%;
-  background: white;
-  border: 1px solid #cbd5dc;
   touch-action: none;
-  border-radius: 12px;
+  width: min(100%, 356px);
+  aspect-ratio: 1;
+  margin: auto;
+  border-radius: 18px;
   cursor: crosshair;
+  background:
+    radial-gradient(#786e9a 1px, transparent 1.3px) center/18px 18px,
+    #211b38;
 }
-#feed {
-  height: 310px;
-  overflow: auto;
-  overflow-wrap: anywhere;
+.tools {
+  justify-content: center;
+  gap: 8px;
 }
-#feed p {
-  margin: 8px 0;
-  background: var(--soft);
-  padding: 10px 16px;
-  border-radius: 14px;
-  width: fit-content;
+.result {
+  background: linear-gradient(150deg, #fff 60%, #ede6ff);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#prediction {
+  font-size: clamp(25px, 4vw, 43px);
+  line-height: 1.15;
+}
+#model {
+  border-top: 1px solid #dcd5ea;
+  padding-top: 15px;
+  font-size: 14px;
+}
+.score {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 0;
+  font-variant-numeric: tabular-nums;
+}
+.score b {
+  width: 36px;
+  border-radius: 10px;
+  text-align: center;
+  color: #563199;
+  background: #eae1fe;
+  font-size: 20px;
+}
+.score:first-child b {
+  color: white;
+  background: #57319a;
+}
+.score strong {
+  min-width: 66px;
+  text-align: right;
 }
 meter {
-  display: block;
-  width: 100%;
-  height: 24px;
+  flex: 1;
+  min-width: 0;
+  height: 20px;
 }
 meter::-webkit-meter-optimum-value {
-  background: var(--c);
+  background: #7342cb;
+}
+footer {
+  margin-top: 24px;
 }
 @media (max-width: 730px) {
-  .pair {
-    grid-template-columns: minmax(0, 1fr);
+  #stage {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
-  form input,
-  form select {
-    width: 100%;
+  button {
+    padding: 10px;
+    font-size: 14px;
   }
-}
-@media print {
-  header,
-  footer,
-  button,
-  #intro,
-  small,
-  #notice,
-  .catalog {
-    display: none !important;
+  #intro {
+    font-size: 16px;
   }
-  body {
-    background: white;
+  canvas {
+    width: min(100%, 290px);
+  }
+  .result {
+    padding: 16px;
+  }
+  header {
+    padding: 12px 0;
   }
 }

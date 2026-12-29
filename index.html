@@ -16,15 +16,29 @@
       <small id="tag"></small>
       <h1>InkDigit<span>.</span></h1>
       <p id="intro"></p>
-      <div id="stage"></div>
+      <div id="stage" class="pair">
+        <section>
+          <canvas width="256" height="256" id="canvas"></canvas>
+          <div class="tools">
+            <button class="alt" id="undo"></button
+            ><button class="alt" id="clear"></button
+            ><button id="example"></button>
+          </div>
+        </section>
+        <section class="result">
+          <small id="rank"></small>
+          <h2 role="status" id="prediction"></h2>
+          <div id="matches"></div>
+          <p id="hint"></p>
+          <p id="model"></p>
+        </section>
+      </div>
       <p id="notice" role="status"></p>
     </main>
     <footer>
       <span id="note"></span
       ><a href="https://github.com/crcardoza/inkdigit">GitHub ↗</a>
-      <a href="https://doi.org/10.24432/C50P49"
-        >UCI Digits · Alpaydin &amp; Kaynak (1998)</a
-      ><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+      <a href="https://www.tensorflow.org/datasets/catalog/mnist">MNIST ↗</a>
     </footer>
   </body>
 </html>

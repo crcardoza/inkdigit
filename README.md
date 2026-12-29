@@ -1,24 +1,30 @@
 # InkDigit
 
-Draw a digit and inspect the closest image matches.
+[Draw a digit](https://carlosrcardoza.uk/labs/inkdigit/) · [Portfolio](https://carlosrcardoza.uk/#labs) · English / Español
 
-[Live demo](https://carlosrcardoza.uk/labs/inkdigit/) · [Portfolio](https://carlosrcardoza.uk/#labs) · English / Español
+Draw one digit, then lift the pen. Add a second stroke, undo it or clear the pad. The sample 7 is a geometric path. Every stroke stays in this browser.
 
-## Try it
+## What the classifier sees
 
-Draw a large centered digit, or select Example 7. Inspect the five nearest grayscale images.
+The app fits the strokes inside a 20-pixel box, adjusts the ink’s center of mass and rasterizes two pen widths at 4× resolution. It averages the two logit vectors before softmax. The three bars rank classes. Scores are not calibrated probabilities.
 
-Browser 5-nearest-neighbor classifier. The sample 7 comes from the reference set. Canvas drawings differ from the training distribution.
+## Model selection
 
-## Model and attribution
+Run `python -m pip install torch==2.16.0 numpy==2.6.0` with Python 3.13, then `python train.py`. The script downloads [MNIST](https://www.tensorflow.org/datasets/catalog/mnist) by LeCun, Cortes and Burges from the Keras mirror and checks its SHA-256. An existing archive can be passed as the first argument. Training runs on CPU. Version or hardware changes may affect results.
 
-The reference vectors are a stratified subset of [Optical Recognition of Handwritten Digits](https://doi.org/10.24432/C50P49) by E. Alpaydin and C. Kaynak (1998), UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The scikit-learn digits subset is split with seed 21, converted to JSON and bundled for local inference.
+We split the 60,000 training images into 55,000 training and 5,000 validation samples with seed 21. Each candidate trains for five epochs. Selection maximizes the mean accuracy on the clean and perturbed versions of the same validation images.
 
-Run `python -m pip install scikit-learn==1.9.0` and `python train.py` to rebuild the reference set. The Python baseline scored 97.33% on 450 held-out digits. This measures the dataset split only. Hand-drawn browser input has no measured accuracy.
+| Model | Clean | Affine and stroke variations |
+| --- | ---: | ---: |
+| Dense | 97.26% | 80.62% |
+| CNN | 98.80% | 94.58% |
+| CNN trained with augmentation | 98.70% | 97.56% |
+
+The winning network reached **98.75%** on the separate 10,000-image MNIST test set. The exported JavaScript forward pass also got 9,875 right. This measures preprocessed MNIST images. There is no measured accuracy for visitors’ handwriting. A browser regression uses ten synthetic paths each at three positions or scales. They are repeated shapes, not independent writers.
 
 ## En español
 
-Dibuja un dígito y observa las imágenes más parecidas. Dibuja el mismo número centrado y después pequeño en una esquina. Compara los vecinos y explica por qué cambia el resultado.
+Dibuja un dígito con el dedo o el ratón. Puedes levantarlo y añadir trazos. La red reconoce un dígito por vez. Las imágenes de prueba de MNIST y los trazos generados no representan todas las formas de escribir. Usa Deshacer para corregir el último trazo.
 
 ## Run locally
 

@@ -21,10 +21,21 @@ const { chromium } = require("playwright-core");
     );
     assert.equal(response.status(), 200);
     assert.equal(await page.title(), "InkDigit");
+    const pad = await page.locator("#canvas").boundingBox();
+    await page.mouse.move(pad.x + pad.width * 0.12, pad.y + pad.height * 0.16);
+    await page.mouse.down();
+    await page.mouse.move(pad.x + pad.width * 0.12, pad.y + pad.height * 0.54, {
+      steps: 12,
+    });
+    await page.mouse.up();
+    await has("Prediction: 1");
+    await click("Undo");
+    await has("Draw a digit");
     await click("Example 7");
     await has("Prediction: 7");
     await click("Clear");
     await has("Draw a digit");
+    await require("./sketches.cjs")(page);
     await click("Español");
     assert.equal(await page.locator("html").getAttribute("lang"), "es");
     await page.setViewportSize({ width: 360, height: 800 });
